@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Silk Dress | Womens Wears and Suits</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pdp-container {
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 100px 40px 60px;
+        }
+
+        .pdp-breadcrumb {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .pdp-breadcrumb a {
+            color: var(--text-light);
+        }
+
+        .pdp-breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .pdp-breadcrumb span {
+            margin: 0 8px;
+        }
+
+        .pdp-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .pdp-gallery {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+
+        .pdp-main-image {
+            aspect-ratio: 3/4;
+            background: var(--light);
+            margin-bottom: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pdp-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pdp-main-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .pdp-badge-main {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 12px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .pdp-thumbnails {
+            display: flex;
+            gap: 10px;
+        }
+
+        .pdp-thumb {
+            width: 70px;
+            height: 90px;
+            background: var(--light);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .pdp-thumb.active {
+            border-color: var(--primary);
+        }
+
+        .pdp-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pdp-details {
+            padding-top: 10px;
+        }
+
+        .pdp-brand {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .pdp-title {
+            font-size: 28px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .pdp-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pdp-stars {
+            color: #ffc107;
+            font-size: 14px;
+        }
+
+        .pdp-reviews {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .pdp-price-section {
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .pdp-price {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .pdp-price span {
+            font-size: 16px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-left: 12px;
+        }
+
+        .pdp-discount {
+            font-size: 12px;
+            color: #c62828;
+            font-weight: 500;
+        }
+
+        .pdp-tax-info {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        .pdp-size-section {
+            margin-bottom: 24px;
+        }
+
+        .pdp-size-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .pdp-size-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .pdp-size-guide {
+            font-size: 11px;
+            color: var(--accent);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .pdp-size-guide:hover {
+            color: var(--primary);
+        }
+
+        .pdp-sizes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pdp-size-btn {
+            width: 50px;
+            height: 50px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .pdp-size-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .pdp-size-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .pdp-size-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pdp-size-btn .stock-low {
+            font-size: 7px;
+            color: #c62828;
+            position: absolute;
+            bottom: 2px;
+        }
+
+        .pdp-size-btn.selected .stock-low {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .pdp-size-error {
+            font-size: 11px;
+            color: #c62828;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .pdp-size-error.show {
+            display: block;
+        }
+
+        .pdp-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .pdp-btn-cart {
+            flex: 1;
+            padding: 16px 24px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pdp-btn-cart:hover {
+            background: #7a6548;
+        }
+
+        .pdp-btn-cart:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pdp-btn-wishlist {
+            width: 52px;
+            height: 52px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pdp-btn-wishlist:hover {
+            border-color: #e91e63;
+            color: #e91e63;
+        }
+
+        .pdp-btn-wishlist.active {
+            background: #e91e63;
+            border-color: #e91e63;
+            color: var(--white);
+        }
+
+        .pdp-offers {
+            background: var(--light);
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pdp-offers h4 {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .pdp-offer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .pdp-offer-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .pdp-offer-icon {
+            color: var(--success);
+            font-size: 14px;
+        }
+
+        .pdp-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pdp-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .pdp-info-icon {
+            font-size: 16px;
+            color: var(--accent);
+        }
+
+        .pdp-info-text h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .pdp-info-text p {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .pdp-description {
+            margin-bottom: 24px;
+        }
+
+        .pdp-description h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .pdp-description p {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .pdp-specs {
+            background: var(--light);
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pdp-specs h4 {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .pdp-spec-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+        .pdp-spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .pdp-spec-label {
+            width: 120px;
+            color: var(--text-light);
+        }
+
+        .pdp-spec-value {
+            flex: 1;
+            color: var(--text);
+        }
+
+        .pdp-delivery {
+            border: 1px solid var(--border);
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pdp-delivery h4 {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .pdp-delivery-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .pdp-delivery-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .pdp-delivery-icon {
+            font-size: 18px;
+            color: var(--accent);
+        }
+
+        .pdp-pin-check {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .pdp-pin-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+        }
+
+        .pdp-pin-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pdp-pin-btn:hover {
+            background: var(--accent);
+        }
+
+        .pdp-return-policy {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            background: #f5f5f5;
+            margin-bottom: 24px;
+        }
+
+        .pdp-return-icon {
+            font-size: 28px;
+        }
+
+        .pdp-return-text h5 {
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .pdp-return-text p {
+            font-size: 10px;
+            color: var(--text-light);
+        }
+
+        .pdp-related {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .pdp-related h3 {
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .pdp-related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .pdp-related-card {
+            cursor: pointer;
+        }
+
+        .pdp-related-card .product-image {
+            aspect-ratio: 3/4;
+            background: var(--light);
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .pdp-related-card .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pdp-related-card:hover .product-image img {
+            transform: scale(1.03);
+        }
+
+        .pdp-related-card h4 {
+            font-size: 13px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .pdp-related-card .price {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 992px) {
+            .pdp-main {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .pdp-gallery {
+                position: relative;
+                top: 0;
+            }
+
+            .pdp-related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pdp-container {
+                padding: 90px 20px 40px;
+            }
+
+            .pdp-title {
+                font-size: 22px;
+            }
+
+            .pdp-price {
+                font-size: 24px;
+            }
+
+            .pdp-actions {
+                flex-direction: column;
+            }
+
+            .pdp-btn-cart {
+                order: 1;
+            }
+
+            .pdp-btn-wishlist {
+                order: 2;
+                width: 100%;
+                height: 48px;
+            }
+
+            .pdp-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pdp-related-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Womens Wears & Suits</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" class="wishlist-icon" onclick="openWishlist(); return false;">
+                    <span>&#9829;</span>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="#" class="cart-icon"><span>&#128717;</span><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-btn"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="cart-overlay"></div>
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <button class="cart-close">&times;</button>
+        </div>
+        <div class="cart-content"></div>
+    </div>
+
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+        <span class="mobile-nav-close">&times;</span>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="pdp-container">
+        <div class="pdp-breadcrumb">
+            <a href="index.html">Home</a><span>/</span>
+            <a href="shop.html">Shop</a><span>/</span>
+            <a href="shop.html">Dresses</a><span>/</span>
+            Women's Silk Evening Dress
+        </div>
+
+        <div class="pdp-main">
+            <div class="pdp-gallery">
+                <div class="pdp-main-image">
+                    <span class="pdp-badge-main badge new">New Arrival</span>
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80" alt="Women's Silk Evening Dress">
+                </div>
+                <div class="pdp-thumbnails">
+                    <div class="pdp-thumb active" onclick="changeImage(this, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200&q=80" alt="View 1">
+                    </div>
+                   
+                </div>
+            </div>
+
+            <div class="pdp-details">
+                <div class="pdp-brand">Womens Wears & Suits</div>
+                <h1 class="pdp-title">Women's Silk Evening Dress</h1>
+                
+                <div class="pdp-rating">
+                    <div class="pdp-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                    <span class="pdp-reviews">4.2 (128 reviews)</span>
+                </div>
+
+                <div class="pdp-price-section">
+                    <div class="pdp-price">₹8,999 <span>₹11,999</span></div>
+                    <div class="pdp-discount">25% off</div>
+                    <div class="pdp-tax-info">Inclusive of all taxes</div>
+                </div>
+
+                <div class="pdp-size-section">
+                    <div class="pdp-size-header">
+                        <span class="pdp-size-label">Select Size</span>
+                        <span class="pdp-size-guide" onclick="openSizeGuide()">Size Guide</span>
+                    </div>
+                    <div class="pdp-sizes">
+                        <button class="pdp-size-btn" onclick="selectPDPSize(this, 'XS')">XS</button>
+                        <button class="pdp-size-btn" onclick="selectPDPSize(this, 'S')">S</button>
+                        <button class="pdp-size-btn" onclick="selectPDPSize(this, 'M')">M</button>
+                        <button class="pdp-size-btn" onclick="selectPDPSize(this, 'L')">L</button>
+                        <button class="pdp-size-btn" onclick="selectPDPSize(this, 'XL')">XL<span class="stock-low">Low</span></button>
+                        <button class="pdp-size-btn disabled" disabled>XXL</button>
+                    </div>
+                    <div class="pdp-size-error" id="sizeError">Please select a size</div>
+                </div>
+
+                <div class="pdp-actions">
+                    <button class="pdp-btn-cart" id="addToCartBtn" onclick="addToCartPDP()">
+                        <span>&#128717;</span> Add to Bag
+                    </button>
+                    <button class="pdp-btn-wishlist" onclick="toggleWishlistPDP()">
+                        <span id="wishlistIcon">&#9829;</span>
+                    </button>
+                </div>
+
+                <div class="pdp-offers">
+                    <h4>Available Offers</h4>
+                    <div class="pdp-offer-item">
+                        <span class="pdp-offer-icon">&#10003;</span>
+                        <span>Get extra 10% off on prepaid orders</span>
+                    </div>
+                    <div class="pdp-offer-item">
+                        <span class="pdp-offer-icon">&#10003;</span>
+                        <span>Free shipping on orders above ₹2,999</span>
+                    </div>
+                    <div class="pdp-offer-item">
+                        <span class="pdp-offer-icon">&#10003;</span>
+                        <span>Buy 2 get 1 free on Kurtis</span>
+                    </div>
+                    <div class="pdp-offer-item">
+                        <span class="pdp-offer-icon">&#10003;</span>
+                        <span>Flat ₹200 off on first order</span>
+                    </div>
+                </div>
+
+                <div class="pdp-info-grid">
+                    <div class="pdp-info-item">
+                        <span class="pdp-info-icon">&#128230;</span>
+                        <div class="pdp-info-text">
+                            <h5>Premium Quality</h5>
+                            <p>100% Pure Silk</p>
+                        </div>
+                    </div>
+                    <div class="pdp-info-item">
+                        <span class="pdp-info-icon">&#127872;</span>
+                        <div class="pdp-info-text">
+                            <h5>Free Delivery</h5>
+                            <p>On orders ₹2,999+</p>
+                        </div>
+                    </div>
+                    <div class="pdp-info-item">
+                        <span class="pdp-info-icon">&#127793;</span>
+                        <div class="pdp-info-text">
+                            <h5>Easy Returns</h5>
+                            <p>30 day return policy</p>
+                        </div>
+                    </div>
+                    <div class="pdp-info-item">
+                        <span class="pdp-info-icon">&#128222;</span>
+                        <div class="pdp-info-text">
+                            <h5>WhatsApp Order</h5>
+                            <p>Order directly via chat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pdp-description">
+                    <h4>Description</h4>
+                    <p>Elevate your evening wardrobe with this stunning Women's Silk Evening Dress. Crafted from premium pure silk, this dress features an elegant drape and sophisticated silhouette perfect for special occasions, dinner parties, or formal events.</p>
+                    <p>The timeless design is complemented by delicate finishing and a comfortable fit that flatters all body types. Pair it with heels and minimal jewelry for a classic look.</p>
+                </div>
+
+                <div class="pdp-specs">
+                    <h4>Product Details</h4>
+                    <div class="pdp-spec-row">
+                        <span class="pdp-spec-label">Material</span>
+                        <span class="pdp-spec-value">100% Pure Silk</span>
+                    </div>
+                    <div class="pdp-spec-row">
+                        <span class="pdp-spec-label">Pattern</span>
+                        <span class="pdp-spec-value">Solid</span>
+                    </div>
+                    <div class="pdp-spec-row">
+                        <span class="pdp-spec-label">Occasion</span>
+                        <span class="pdp-spec-value">Evening, Party, Formal</span>
+                    </div>
+                    <div class="pdp-spec-row">
+                        <span class="pdp-spec-label">Length</span>
+                        <span class="pdp-spec-value">Knee Length</span>
+                    </div>
+                    <div class="pdp-spec-row">
+                        <span class="pdp-spec-label">Neckline</span>
+                        <span class="pdp-spec-value">V-Neck</span>
+                    </div>
+                    <div class="pdp-spec-row">
+                        <span class="pdp-spec-label">Sleeves</span>
+                        <span class="pdp-spec-value">Sleeveless</span>
+                    </div>
+                    <div class="pdp-spec-row">
+                        <span class="pdp-spec-label">Care</span>
+                        <span class="pdp-spec-value">Dry Clean Only</span>
+                    </div>
+                </div>
+
+                <div class="pdp-delivery">
+                    <h4>Delivery Options</h4>
+                    <div class="pdp-delivery-row">
+                        <span class="pdp-delivery-icon">&#128230;</span>
+                        <span>Enter Pincode to check delivery availability</span>
+                    </div>
+                    <div class="pdp-pin-check">
+                        <input type="text" class="pdp-pin-input" placeholder="Enter Pincode" maxlength="6">
+                        <button class="pdp-pin-btn">Check</button>
+                    </div>
+                </div>
+
+                <div class="pdp-return-policy">
+                    <span class="pdp-return-icon">&#127873;</span>
+                    <div class="pdp-return-text">
+                        <h5>Easy 30 Days Returns & Exchanges</h5>
+                        <p>Return or exchange this product within 30 days</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="pdp-related">
+            <h3>You May Also Like</h3>
+            <div class="pdp-related-grid">
+                <!-- Populated dynamically by renderRelated() in script below -->
+            </div>
+        </section>
+    </div>
+
+    <section class="section newsletter-section">
+        <div class="container">
+            <h2>Join Our Newsletter</h2>
+            <p>Get updates on new arrivals & exclusive offers</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Womens Wears & Suits</h3>
+                    <p>Premium women's fashion. Every woman deserves to look and feel her best.</p>
+                    <div class="footer-social">
+                        <a href="#">&#102;</a>
+                        <a href="#">&#105;</a>
+                        <a href="#">&#112;</a>
+                        <a href="#">&#116;</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+917550033240">+91 7550033240</a></li>
+                        <li><a href="/cdn-cgi/l/email-protection#ed84838b82ad9a9a9ec38e8280"><span class="__cf_email__" data-cfemail="96fff8f0f9d6e1e1e5b8f5f9fb">[email&#160;protected]</span></a></li>
+                        <li><a href="#">267, 6th Cross St</a></li>
+                        <li><a href="#">Sholinganallur, Chennai</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Womens Wears and Suits</p>
+                <p>Made with &#9829; in Chennai</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/917550033240?text=Hello! I'm interested in your products." class="floating-wa" target="_blank">&#128172;</a>
+
+    <div class="size-guide-modal">
+        <div class="size-guide-content">
+            <button class="size-guide-close" onclick="closeSizeGuide()">&times;</button>
+            <h3>Size Guide</h3>
+            <table>
+                <tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr>
+                <tr><td>XS</td><td>32</td><td>24</td><td>34</td></tr>
+                <tr><td>S</td><td>34</td><td>26</td><td>36</td></tr>
+                <tr><td>M</td><td>36</td><td>28</td><td>38</td></tr>
+                <tr><td>L</td><td>38</td><td>30</td><td>40</td></tr>
+                <tr><td>XL</td><td>40</td><td>32</td><td>42</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ─── Product Catalogue ──────────────────────────────────────────────
+        // Enriched product data keyed by name for dynamic detail rendering
+        const PRODUCT_CATALOGUE = {
+            "Women's Silk Evening Dress": {
+                category: "Dresses", badge: "New Arrival",
+                description: "Elevate your evening wardrobe with this stunning Women's Silk Evening Dress. Crafted from premium pure silk, this dress features an elegant drape and sophisticated silhouette perfect for special occasions, dinner parties, or formal events. The timeless design is complemented by delicate finishing and a comfortable fit that flatters all body types.",
+                material: "100% Pure Silk", pattern: "Solid", occasion: "Evening, Party, Formal",
+                length: "Knee Length", neckline: "V-Neck", sleeves: "Sleeveless", care: "Dry Clean Only",
+                originalPrice: 11999
+            },
+            "Women's Classic Suit": {
+                category: "Suits", badge: "New",
+                description: "A timeless classic in structured tailoring — this women's suit is perfect for boardroom meetings and formal occasions alike. The crisp silhouette and premium fabric offer both comfort and authority. Pair with heels for a power-dressing look.",
+                material: "Poly-Viscose Blend", pattern: "Solid", occasion: "Formal, Office, Business",
+                length: "Regular", neckline: "Notch Lapel", sleeves: "Full Sleeve", care: "Dry Clean Only",
+                originalPrice: 16999
+            },
+            "Women's Silk Dress": {
+                category: "Dresses", badge: "Sale",
+                description: "This silk dress blends luxury with effortless style. Soft, lightweight silk drapes beautifully, making it ideal for summer evenings or festive gatherings. The fluid silhouette moves with you, offering all-day elegance.",
+                material: "100% Silk", pattern: "Solid", occasion: "Casual, Evening, Party",
+                length: "Midi", neckline: "Round Neck", sleeves: "Short Sleeve", care: "Hand Wash Cold",
+                originalPrice: 11999
+            },
+            "Women's Tailored Blazer": {
+                category: "Blazers", badge: "",
+                description: "Sharply tailored and impeccably finished, this women's blazer is your go-to layer for any professional or smart-casual occasion. Structured shoulders and a fitted waist create a flattering silhouette whether worn over a blouse or a simple top.",
+                material: "Wool-Blend", pattern: "Solid", occasion: "Office, Smart Casual, Formal",
+                length: "Hip Length", neckline: "V-Neck Lapel", sleeves: "Full Sleeve", care: "Dry Clean Only",
+                originalPrice: 9999
+            },
+            "Women's Designer Kurti": {
+                category: "Kurtis", badge: "New",
+                description: "A beautifully crafted designer kurti combining traditional craftsmanship with contemporary silhouettes. Intricate patterns and vibrant colors make this a wardrobe essential. Perfect for festive occasions, family gatherings, or everyday elegance.",
+                material: "Cotton Blend", pattern: "Printed / Block Print", occasion: "Festive, Casual, Daily Wear",
+                length: "Knee Length", neckline: "Round Neck", sleeves: "3/4 Sleeve", care: "Machine Wash Cold",
+                originalPrice: 4999
+            },
+            "Women's Floral Dress": {
+                category: "Dresses", badge: "",
+                description: "Bring spring to your wardrobe with this vibrant floral dress. The delicate floral print on a breathable fabric makes it the perfect companion for brunches, beach walks, or casual outings. Light, airy, and effortlessly chic.",
+                material: "Chiffon", pattern: "Floral Print", occasion: "Casual, Brunch, Day Out",
+                length: "Midi", neckline: "Square Neck", sleeves: "Puff Sleeves", care: "Hand Wash",
+                originalPrice: 6999
+            },
+            "Women's Casual Top": {
+                category: "Casual", badge: "Sale",
+                description: "Your everyday essential just got an upgrade. This casual top in premium cotton offers a relaxed fit that's both comfortable and stylish. Pair with jeans, shorts, or palazzos for an effortlessly put-together look.",
+                material: "100% Cotton", pattern: "Solid", occasion: "Casual, Daily Wear, Loungewear",
+                length: "Regular", neckline: "Boat Neck", sleeves: "Short Sleeve", care: "Machine Wash",
+                originalPrice: 3999
+            },
+            "Women's Formal Suit": {
+                category: "Suits", badge: "",
+                description: "Command respect in this impeccably cut formal suit. Designed for the modern woman who means business — structured, refined, and impossibly chic. The premium fabric ensures comfort through long meetings while looking perfectly polished.",
+                material: "Premium Crepe", pattern: "Solid", occasion: "Formal, Business, Conferences",
+                length: "Regular", neckline: "Notch Lapel", sleeves: "Full Sleeve", care: "Dry Clean Only",
+                originalPrice: 18999
+            },
+            "Women's Denim Blazer": {
+                category: "Blazers", badge: "New",
+                description: "The denim blazer is the season's must-have piece. This relaxed-fit style transitions effortlessly from day to night — throw it over a dress for an edgy twist or style with tailored trousers for a smart-casual look.",
+                material: "100% Denim", pattern: "Solid", occasion: "Casual, Smart Casual, Weekend",
+                length: "Hip Length", neckline: "Lapel Collar", sleeves: "Full Sleeve", care: "Machine Wash Cold",
+                originalPrice: 7499
+            },
+            "Women's Cocktail Dress": {
+                category: "Dresses", badge: "",
+                description: "Turn heads at your next cocktail party in this stunning dress. Designed with a figure-flattering fit and premium fabric with a gorgeous drape, this dress is the perfect blend of glamour and sophistication.",
+                material: "Polyester Satin", pattern: "Solid", occasion: "Cocktail, Party, Evening",
+                length: "Knee Length", neckline: "One Shoulder", sleeves: "Sleeveless", care: "Dry Clean Only",
+                originalPrice: 12999
+            },
+            "Women's Embroidered Kurti": {
+                category: "Kurtis", badge: "Sale",
+                description: "Handcrafted with intricate embroidery, this kurti is a celebration of traditional artistry. Each stitch tells a story of skilled craftsmanship. Wear it to festive occasions, weddings, or cultural events for an authentic touch.",
+                material: "Cotton Silk", pattern: "Embroidered", occasion: "Festive, Wedding, Cultural Events",
+                length: "Long / Anarkali", neckline: "V-Neck", sleeves: "Full Sleeve", care: "Dry Clean Only",
+                originalPrice: 5999
+            },
+            "Silk Blouse": {
+                category: "Casual", badge: "New",
+                description: "A wardrobe staple reimagined in luxurious silk. This versatile blouse drapes beautifully and can be styled for any occasion — tuck it into high-waist trousers for the office, or wear it loose with denim for a relaxed look.",
+                material: "100% Silk", pattern: "Solid", occasion: "Casual, Office, Evenings",
+                length: "Regular", neckline: "V-Neck", sleeves: "Short Sleeve", care: "Dry Clean Only",
+                originalPrice: 6499
+            },
+            "Women's Tailored Suit": {
+                category: "Suits", badge: "New",
+                description: "Precision tailoring meets contemporary style in this stunning women's suit. The clean lines and structured fit exude confidence and professionalism. A wardrobe cornerstone for the modern working woman.",
+                material: "Poly-Wool Blend", pattern: "Pinstripe", occasion: "Business, Formal, Events",
+                length: "Regular", neckline: "Peak Lapel", sleeves: "Full Sleeve", care: "Dry Clean Only",
+                originalPrice: 15999
+            },
+            "Elegant Dress": {
+                category: "Dresses", badge: "Sale",
+                description: "Sophistication woven into every thread. This elegant dress features a beautifully cut silhouette in premium fabric, making it the ideal choice for special occasions, dinners, and celebrations where you want to make a lasting impression.",
+                material: "Georgette", pattern: "Solid", occasion: "Evening, Formal, Special Occasions",
+                length: "Midi", neckline: "Off-Shoulder", sleeves: "Sleeveless", care: "Hand Wash Cold",
+                originalPrice: 9999
+            },
+            "Women's Blazer": {
+                category: "Blazers", badge: "New",
+                description: "Sleek, polished, and endlessly versatile — this women's blazer is the key to effortless style. Whether styled over a printed dress or with tailored trousers, it brings structure and elegance to any outfit.",
+                material: "Linen Blend", pattern: "Solid", occasion: "Office, Smart Casual, Brunch",
+                length: "Hip Length", neckline: "Lapel Collar", sleeves: "Full Sleeve", care: "Dry Clean Only",
+                originalPrice: null
+            },
+            "Summer Dress": {
+                category: "Dresses", badge: "New",
+                description: "Embrace the sunshine in this breezy summer dress. Lightweight, comfortable, and effortlessly stylish, it's designed to keep you cool and look fabulous all day long. Perfect for vacations, outdoor events, and sunny days.",
+                material: "Rayon", pattern: "Floral Print", occasion: "Casual, Beach, Vacation",
+                length: "Midi", neckline: "Sweetheart", sleeves: "Spaghetti Strap", care: "Machine Wash Cold",
+                originalPrice: null
+            },
+            "Designer Kurti": {
+                category: "Kurtis", badge: "Sale",
+                description: "Elegance meets comfort in this beautifully designed kurti. Crafted with attention to detail, featuring fine prints and quality fabric, it's perfect for festive occasions and everyday grace. Pairs well with leggings, palazzos, or jeans.",
+                material: "Cotton", pattern: "Block Print", occasion: "Daily Wear, Festive, Casual",
+                length: "Knee Length", neckline: "Round Neck", sleeves: "3/4 Sleeve", care: "Machine Wash",
+                originalPrice: 4999
+            }
+        };
+
+        // Related products pool — shown in "You May Also Like"
+        const RELATED_POOL = [
+            { name: "Women's Silk Dress", price: 8999, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" },
+            { name: "Women's Floral Dress", price: 5499, image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80" },
+            { name: "Women's Cocktail Dress", price: 9999, image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80" },
+            { name: "Women's Tailored Blazer", price: 7499, image: "https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80" },
+            { name: "Women's Classic Suit", price: 12999, image: "https://i.pinimg.com/originals/28/1b/67/281b67e4918c8f51b62e4bed4ecf9565.jpg" },
+            { name: "Women's Designer Kurti", price: 3999, image: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80" },
+            { name: "Summer Dress", price: 5999, image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" },
+            { name: "Women's Denim Blazer", price: 5999, image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&q=80" },
+            { name: "Elegant Dress", price: 7999, image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80" },
+            { name: "Women's Casual Top", price: 2999, image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" }
+        ];
+
+        // ─── State ──────────────────────────────────────────────────────────
+        let selectedPDPSize = null; // No pre-selection — user must choose
+        let currentProduct = JSON.parse(localStorage.getItem('selectedProduct')) || {};
+
+        // ─── Image gallery ──────────────────────────────────────────────────
+        function changeImage(thumb, src) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+
+        // ─── Size selection ─────────────────────────────────────────────────
+        function selectPDPSize(btn, size) {
+            if (btn.classList.contains('disabled')) return;
+            document.querySelectorAll('.pdp-size-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedPDPSize = size;
+            document.getElementById('sizeError').classList.remove('show');
+        }
+
+        // ─── Render "You May Also Like" ─────────────────────────────────────
+        function renderRelated(currentName) {
+            const grid = document.querySelector('.pdp-related-grid');
+            if (!grid) return;
+
+            // Filter out current product & shuffle
+            const pool = RELATED_POOL.filter(p => p.name !== currentName);
+            const shuffled = pool.sort(() => 0.5 - Math.random()).slice(0, 4);
+
+            grid.innerHTML = shuffled.map(p => `
+                <div class="pdp-related-card" onclick="viewProduct('${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')">
+                    <div class="product-image">
+                        <img src="${p.image}" alt="${p.name}" loading="lazy">
+                    </div>
+                    <h4>${p.name}</h4>
+                    <p class="price">₹${p.price.toLocaleString('en-IN')}</p>
+                </div>
+            `).join('');
+        }
+
+        // ─── Load product on DOM ready ───────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', function() {
+            if (currentProduct && currentProduct.name) {
+                const info = PRODUCT_CATALOGUE[currentProduct.name] || {};
+
+                // Title & page title
+                const titleEl = document.querySelector('.pdp-title');
+                if (titleEl) titleEl.textContent = currentProduct.name;
+                document.title = currentProduct.name + ' | Womens Wears and Suits';
+
+                // Price — show original if available
+                const priceEl = document.querySelector('.pdp-price');
+                if (priceEl) {
+                    const orig = info.originalPrice;
+                    if (orig && orig > currentProduct.price) {
+                        const pct = Math.round((1 - currentProduct.price / orig) * 100);
+                        priceEl.innerHTML = `₹${currentProduct.price.toLocaleString('en-IN')} <span>₹${orig.toLocaleString('en-IN')}</span>`;
+                        const discEl = document.querySelector('.pdp-discount');
+                        if (discEl) discEl.textContent = pct + '% off';
+                    } else {
+                        priceEl.innerHTML = `₹${currentProduct.price.toLocaleString('en-IN')}`;
+                        const discEl = document.querySelector('.pdp-discount');
+                        if (discEl) discEl.textContent = '';
+                    }
+                }
+
+                // Main image + thumbnail
+                const mainImg = document.getElementById('mainImage');
+                if (mainImg) { mainImg.src = currentProduct.image; mainImg.alt = currentProduct.name; }
+                document.querySelectorAll('.pdp-thumb img').forEach(img => img.src = currentProduct.image);
+
+                // Badge
+                const badgeEl = document.querySelector('.pdp-badge-main');
+                if (badgeEl) {
+                    const badge = info.badge || '';
+                    if (badge) { badgeEl.textContent = badge; badgeEl.style.display = ''; }
+                    else badgeEl.style.display = 'none';
+                }
+
+                // Breadcrumb — fix: update the last text node, not a span
+                const breadcrumb = document.querySelector('.pdp-breadcrumb');
+                if (breadcrumb) {
+                    const links = breadcrumb.querySelectorAll('a');
+                    // Update category link text if we know category
+                    if (info.category && links[1]) links[1].textContent = info.category;
+                    // Update last text node (product name)
+                    const nodes = breadcrumb.childNodes;
+                    for (let i = nodes.length - 1; i >= 0; i--) {
+                        if (nodes[i].nodeType === Node.TEXT_NODE && nodes[i].textContent.trim()) {
+                            nodes[i].textContent = ' ' + currentProduct.name;
+                            break;
+                        }
+                    }
+                }
+
+                // Description
+                if (info.description) {
+                    const descEl = document.querySelector('.pdp-description p');
+                    if (descEl) descEl.textContent = info.description;
+                    // Remove 2nd static paragraph if present
+                    const descPs = document.querySelectorAll('.pdp-description p');
+                    if (descPs.length > 1) descPs[1].remove();
+                }
+
+                // Specs
+                const specRows = document.querySelectorAll('.pdp-spec-row');
+                const specMap = {
+                    'Material': info.material,
+                    'Pattern': info.pattern,
+                    'Occasion': info.occasion,
+                    'Length': info.length,
+                    'Neckline': info.neckline,
+                    'Sleeves': info.sleeves,
+                    'Care': info.care
+                };
+                specRows.forEach(row => {
+                    const label = row.querySelector('.pdp-spec-label');
+                    const val = row.querySelector('.pdp-spec-value');
+                    if (label && val && specMap[label.textContent.trim()]) {
+                        val.textContent = specMap[label.textContent.trim()];
+                    }
+                });
+
+                // Sync wishlist heart button state
+                const wishlistData = JSON.parse(localStorage.getItem('wishlist')) || [];
+                const isWishlisted = wishlistData.some(item => item.name === currentProduct.name);
+                const wBtn = document.querySelector('.pdp-btn-wishlist');
+                const wIcon = document.getElementById('wishlistIcon');
+                if (isWishlisted && wBtn && wIcon) {
+                    wBtn.classList.add('active');
+                    wIcon.textContent = '♥';
+                }
+
+                // Clear any pre-selected size — force user to choose
+                document.querySelectorAll('.pdp-size-btn').forEach(b => b.classList.remove('selected'));
+                selectedPDPSize = null;
+
+                // Render related products (excluding current)
+                renderRelated(currentProduct.name);
+            }
+        });
+
+        // ─── Add to cart ────────────────────────────────────────────────────
+        function addToCartPDP() {
+            if (!selectedPDPSize) {
+                document.getElementById('sizeError').classList.add('show');
+                return;
+            }
+            const name = currentProduct.name || "Women's Silk Evening Dress";
+            const price = currentProduct.price || 8999;
+            const image = document.getElementById('mainImage').src;
+            addToCart(name, price, image, selectedPDPSize);
+            openCartModal();
+        }
+
+        // ─── Wishlist toggle ────────────────────────────────────────────────
+        function toggleWishlistPDP() {
+            const name = currentProduct.name || "Women's Silk Evening Dress";
+            const image = document.getElementById('mainImage').src;
+            const price = currentProduct.price || 8999;
+
+            toggleWishlist(name, image, price);
+
+            // Read state from localStorage (source of truth) after toggle
+            const wishlistData = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const nowWishlisted = wishlistData.some(item => item.name === name);
+            const btn = document.querySelector('.pdp-btn-wishlist');
+            const icon = document.getElementById('wishlistIcon');
+            if (btn && icon) {
+                btn.classList.toggle('active', nowWishlisted);
+                icon.textContent = nowWishlisted ? '♥' : '♡';
+            }
+        }
+
+        // ─── WhatsApp order ─────────────────────────────────────────────────
+        function orderFromPDP() {
+            if (!selectedPDPSize) {
+                document.getElementById('sizeError').classList.add('show');
+                return;
+            }
+            const name = currentProduct.name || "Women's Silk Evening Dress";
+            const price = currentProduct.price || 8999;
+            orderViaWhatsApp(name, price, selectedPDPSize);
+        }
+
+        // ─── Pincode check ──────────────────────────────────────────────────
+        document.querySelector('.pdp-pin-btn')?.addEventListener('click', function() {
+            const pin = document.querySelector('.pdp-pin-input').value;
+            if (pin.length === 6) {
+                showNotification('Delivery available for ' + pin);
+            } else {
+                showNotification('Please enter a valid 6-digit pincode');
+            }
+        });
+    </script>
+</body>
+</html>

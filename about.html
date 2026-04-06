@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Womens Wears and Suits</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Womens Wears <span>&</span> Suits</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" class="wishlist-icon" onclick="openWishlist(); return false;">
+                    <span>&#9829;</span>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="#" class="cart-icon"><span>&#128717;</span><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-overlay"></div>
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <button class="cart-close">&times;</button>
+        </div>
+        <div class="cart-content">
+        </div>
+    </div>
+
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+        <span class="mobile-nav-close">&times;</span>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <section class="about-hero">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>Crafting elegance since 2010</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="story-section">
+                <div class="story-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Our Store">
+                </div>
+                <div class="story-content fade-in">
+                    <h2>Where Fashion Meets Passion</h2>
+                    <p>Womens Wears and Suits was born from a simple belief: every woman deserves to feel confident and beautiful in what she wears. Founded in Chennai, our journey began with a small boutique and a big dream.</p>
+                    <p>Today, we curate premium fashion that blends contemporary trends with timeless elegance. Our team travels the world to find the finest fabrics and partners with skilled artisans who share our commitment to quality.</p>
+                    <p>From tailored suits that command the boardroom to flowing dresses that turn heads at special occasions, we believe in fashion that empowers.</p>
+                    <a href="shop.html" class="btn">Explore Our Collection</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--cream);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Values</h2>
+                <p>What drives everything we do</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <h3>Quality First</h3>
+                    <p>We source only the finest materials and work with skilled artisans who share our passion for excellence. Every piece in our collection meets our exacting standards.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <h3>Sustainable Fashion</h3>
+                    <p>We believe in fashion that respects both people and planet. Our commitment to sustainability guides our sourcing, packaging, and business practices.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <h3>Empowering Women</h3>
+                    <p>Every woman is unique, and so is her style. We're dedicated to helping women express their individuality through fashion that makes them feel confident.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="story-section" style="direction: rtl;">
+                <div class="story-image fade-in" style="direction: ltr;">
+                    <img src="https://images.unsplash.com/photo-1551803091-e20673f15770?w=800&q=80" alt="Our Workshop">
+                </div>
+                <div class="story-content fade-in" style="direction: ltr;">
+                    <h2>Our Promise to You</h2>
+                    <p>When you shop with Womens Wears and Suits, you're not just buying clothes—you're joining a community of women who value quality, style, and substance.</p>
+                    <p>We offer free personal styling consultations, easy returns within 30 days, and dedicated customer support. Your satisfaction is our top priority.</p>
+                    <p>Visit our store in Sholinganallur, Chennai, or browse online to discover pieces that will become cherished additions to your wardrobe.</p>
+                    <a href="contact.html" class="btn">Visit Our Store</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section newsletter-section">
+        <div class="container">
+            <h2>Join Our Newsletter</h2>
+            <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Womens Wears <span style="font-weight: 300">&</span> Suits</h3>
+                    <p>Your destination for premium women's fashion. We believe every woman deserves to look and feel her best.</p>
+                    <div class="footer-social">
+                        <a href="#"><span>&#102;</span></a>
+                        <a href="#"><span>&#105;</span></a>
+                        <a href="#"><span>&#112;</span></a>
+                        <a href="#"><span>&#116;</span></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="shop.html">Suits</a></li>
+                        <li><a href="shop.html">Dresses</a></li>
+                        <li><a href="shop.html">Casual Wear</a></li>
+                        <li><a href="shop.html">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+917550033240">+91 7550033240</a></li>
+                        <li><a href="/cdn-cgi/l/email-protection#10797e767f50677f7d757e6367757162633e737f7d"><span class="__cf_email__" data-cfemail="cba2a5ada48bbca4a6aea5b8bcaeaab9b8e5a8a4a6">[email&#160;protected]</span></a></li>
+                        <li><a href="#">267, 6th Cross St</a></li>
+                        <li><a href="#">Sholinganallur, Chennai</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Womens Wears and Suits. All rights reserved.</p>
+                <p>Designed with care in Chennai, India</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/917550033240?text=Hello! I'm interested in your products." class="floating-wa" target="_blank">&#128172;</a>
+
+    <script src="script.js"></script>
+</body>
+</html>

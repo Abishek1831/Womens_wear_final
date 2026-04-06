@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Womens Wears and Suits | Premium Women's Fashion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Womens Wears & Suits</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" class="wishlist-icon" onclick="openWishlist(); return false;">
+                    <span>&#9829;</span>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="#" class="cart-icon"><span>&#128717;</span><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-btn"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="cart-overlay"></div>
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <button class="cart-close">&times;</button>
+        </div>
+        <div class="cart-content"></div>
+    </div>
+
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+        <span class="mobile-nav-close">&times;</span>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Elevate Your <span>Style</span></h1>
+                <p>Discover our curated collection of premium women's fashion. Timeless designs crafted for the modern woman.</p>
+                <a href="shop.html" class="btn">Explore Collection</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&q=80" alt="Fashion">
+            </div>
+        </div>
+        <div class="scroll-indicator"><span>Scroll</span><div class="line"></div></div>
+    </section>
+
+    <section class="section">
+        <div class="section-header fade-in">
+            <h2>New Arrivals</h2>
+            <p>Latest additions</p>
+        </div>
+        <div class="products-scroll">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80" alt="Silk Blouse">
+                    <div class="product-overlay">
+                        <span class="badge new">New</span>
+                        <button class="wishlist-btn" data-name="Silk Blouse" data-price="4999" data-image="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" onclick="event.stopPropagation(); toggleWishlist('Silk Blouse', 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80', 4999)"><span class="heart">&#9829;</span></button>
+                    </div>
+                    <div class="size-selector">
+                        <div class="size-options">
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Silk Blouse', 4999, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80', 'XS')">XS</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Silk Blouse', 4999, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80', 'S')">S</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Silk Blouse', 4999, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80', 'M')">M</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Silk Blouse', 4999, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80', 'L')">L</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 onclick="viewProduct('Silk Blouse', 4999, 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80')">Silk Blouse</h3>
+                    <p class="price">₹4,999</p>
+                    <button class="view-btn" onclick="viewProduct('Silk Blouse', 4999, 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80')">View Details</button>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://assets0.mirraw.com/images/8708098/SA-2363_1_zoom.jpeg?1612875826" alt="Tailored Suit">
+                    <div class="product-overlay">
+                        <span class="badge new">New</span>
+                        <button class="wishlist-btn" data-name="Women's Tailored Suit" data-price="12999" data-image="https://assets0.mirraw.com/images/8708098/SA-2363_1_zoom.jpeg?1612875826" onclick="event.stopPropagation(); toggleWishlist('Women\'s Tailored Suit', 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80', 12999)"><span class="heart">&#9829;</span></button>
+                    </div>
+                    <div class="size-selector">
+                        <div class="size-options">
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Tailored Suit', 12999, 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80', 'XS')">XS</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Tailored Suit', 12999, 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80', 'S')">S</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Tailored Suit', 12999, 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80', 'M')">M</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Tailored Suit', 12999, 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80', 'L')">L</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 onclick="viewProduct('Women\'s Tailored Suit', 12999, 'https://assets0.mirraw.com/images/8708098/SA-2363_1_zoom.jpeg?1612875826')">Women's Tailored Suit</h3>
+                    <p class="price">₹12,999</p>
+                    <button class="view-btn" onclick="viewProduct('Women\'s Tailored Suit', 12999, 'https://assets0.mirraw.com/images/8708098/SA-2363_1_zoom.jpeg?1612875826')">View Details</button>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80" alt="Elegant Dress">
+                    <div class="product-overlay">
+                        <span class="badge sale">Sale</span>
+                        <button class="wishlist-btn" data-name="Elegant Dress" data-price="7999" data-image="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80" onclick="event.stopPropagation(); toggleWishlist('Elegant Dress', 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80', 7999)"><span class="heart">&#9829;</span></button>
+                    </div>
+                    <div class="size-selector">
+                        <div class="size-options">
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Elegant Dress', 7999, 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80', 'XS')">XS</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Elegant Dress', 7999, 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80', 'S')">S</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Elegant Dress', 7999, 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80', 'M')">M</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Elegant Dress', 7999, 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80', 'L')">L</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 onclick="viewProduct('Elegant Dress', 7999, 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80')">Elegant Dress</h3>
+                    <p class="price">₹7,999 <span>₹9,999</span></p>
+                    <button class="view-btn" onclick="viewProduct('Elegant Dress', 7999, 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80')">View Details</button>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80" alt="Blazer">
+                    <div class="product-overlay">
+                        <span class="badge new">New</span>
+                        <button class="wishlist-btn" data-name="Women's Blazer" data-price="8499" data-image="https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80" onclick="event.stopPropagation(); toggleWishlist('Women\'s Blazer', 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80', 8499)"><span class="heart">&#9829;</span></button>
+                    </div>
+                    <div class="size-selector">
+                        <div class="size-options">
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Blazer', 8499, 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80', 'XS')">XS</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Blazer', 8499, 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80', 'S')">S</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Blazer', 8499, 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80', 'M')">M</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Women\'s Blazer', 8499, 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80', 'L')">L</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 onclick="viewProduct('Women\'s Blazer', 8499, 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80')">Women's Blazer</h3>
+                    <p class="price">₹8,499</p>
+                    <button class="view-btn" onclick="viewProduct('Women\'s Blazer', 8499, 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80')">View Details</button>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Summer Dress">
+                    <div class="product-overlay">
+                        <span class="badge new">New</span>
+                        <button class="wishlist-btn" data-name="Summer Dress" data-price="5999" data-image="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" onclick="event.stopPropagation(); toggleWishlist('Summer Dress', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80', 5999)"><span class="heart">&#9829;</span></button>
+                    </div>
+                    <div class="size-selector">
+                        <div class="size-options">
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Summer Dress', 5999, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80', 'XS')">XS</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Summer Dress', 5999, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80', 'S')">S</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Summer Dress', 5999, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80', 'M')">M</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Summer Dress', 5999, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80', 'L')">L</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 onclick="viewProduct('Summer Dress', 5999, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80')">Summer Dress</h3>
+                    <p class="price">₹5,999</p>
+                    <button class="view-btn" onclick="viewProduct('Summer Dress', 5999, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80')">View Details</button>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://www.brandedgirls.com/wp-content/uploads/2016/12/side-loop-neck-style.jpg" alt="Kurti">
+                    <div class="product-overlay">
+                        <span class="badge sale">Sale</span>
+                        <button class="wishlist-btn" data-name="Designer Kurti" data-price="3499" data-image="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80" onclick="event.stopPropagation(); toggleWishlist('Designer Kurti', 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80', 3499)"><span class="heart">&#9829;</span></button>
+                    </div>
+                    <div class="size-selector">
+                        <div class="size-options">
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Designer Kurti', 3499, 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80', 'S')">S</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Designer Kurti', 3499, 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80', 'M')">M</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Designer Kurti', 3499, 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80', 'L')">L</button>
+                            <button onclick="event.stopPropagation(); selectSize(this); addToCart('Designer Kurti', 3499, 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80', 'XL')">XL</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 onclick="viewProduct('Designer Kurti', 3499, 'https://www.brandedgirls.com/wp-content/uploads/2016/12/side-loop-neck-style.jpg')">Designer Kurti</h3>
+                    <p class="price">₹3,499 <span>₹4,999</span></p>
+                    <button class="view-btn" onclick="viewProduct('Designer Kurti', 3499, 'https://www.brandedgirls.com/wp-content/uploads/2016/12/side-loop-neck-style.jpg')">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section categories-section">
+        <div class="section-header fade-in">
+            <h2>Shop by Category</h2>
+            <p>Find your perfect style</p>
+        </div>
+        <div class="categories-grid">
+            
+            <div class="category-card fade-in">
+                <img src="https://i.pinimg.com/originals/b8/3b/72/b83b7206642fe30d543ff80518d69c99.jpg" alt="Dresses">
+                <div class="category-overlay">
+                    <h3>Sarees</h3>
+                    <a href="shop.html">Shop Now &#8594;</a>
+                </div>
+            </div>
+            <div class="category-card fade-in">
+                <img src="https://d1fufvy4xao6k9.cloudfront.net/images/blog/posts/2024/03/thumb/screenshot_4.jpg" alt="Casual">
+                <div class="category-overlay">
+                    <h3>Suits</h3>
+                    <a href="shop.html">Shop Now &#8594;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section featured-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Choose Us</h2>
+                <p>The WW&S difference</p>
+            </div>
+            <div class="featured-grid">
+                <div class="featured-card fade-in">
+                    <div class="featured-icon">&#128230;</div>
+                    <h3>Premium Quality</h3>
+                    <p>Finest fabrics & craftsmanship</p>
+                </div>
+                <div class="featured-card fade-in">
+                    <div class="featured-icon">&#128722;</div>
+                    <h3>Free Shipping</h3>
+                    <p>On orders above ₹2,999</p>
+                </div>
+                <div class="featured-card fade-in">
+                    <div class="featured-icon">&#128276;</div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy</p>
+                </div>
+                <div class="featured-card fade-in">
+                    <div class="featured-icon">&#128172;</div>
+                    <h3>WhatsApp Order</h3>
+                    <p>Easy ordering via chat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section newsletter-section">
+        <div class="container">
+            <h2>Join Our Newsletter</h2>
+            <p>Get updates on new arrivals & exclusive offers</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Womens Wears & Suits</h3>
+                    <p>Premium women's fashion. Every woman deserves to look and feel her best.</p>
+                   
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+917550033240">+91 7550033240</a></li>
+                        <li><a href="/cdn-cgi/l/email-protection#51383f373e112626227f323e3c"><span class="__cf_email__" data-cfemail="f59c9b939ab5828286db969a98">[email&#160;protected]</span></a></li>
+                        <li><a href="#">267, 6th Cross St</a></li>
+                        <li><a href="#">Sholinganallur, Chennai</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Womens Wears and Suits</p>
+                <p>Made with &#9829; in Chennai</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/917550033240?text=Hello! I'm interested in your products." class="floating-wa" target="_blank">&#128172;</a>
+
+    <div class="size-guide-modal">
+        <div class="size-guide-content">
+            <button class="size-guide-close" onclick="closeSizeGuide()">&times;</button>
+            <h3>Size Guide</h3>
+            <table>
+                <tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr>
+                <tr><td>XS</td><td>32</td><td>24</td><td>34</td></tr>
+                <tr><td>S</td><td>34</td><td>26</td><td>36</td></tr>
+                <tr><td>M</td><td>36</td><td>28</td><td>38</td></tr>
+                <tr><td>L</td><td>38</td><td>30</td><td>40</td></tr>
+                <tr><td>XL</td><td>40</td><td>32</td><td>42</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
